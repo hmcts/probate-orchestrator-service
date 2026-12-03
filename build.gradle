@@ -319,6 +319,7 @@ dependencies {
     testFunctionalImplementation group: 'net.serenity-bdd', name: 'serenity-spring', version: versions.serenity
     testFunctionalImplementation group: 'io.jsonwebtoken', name: 'jjwt', version: '0.13.0'
     testFunctionalImplementation group: 'io.rest-assured', name: 'rest-assured', version: versions.restAssured
+    testFunctionalImplementation group: 'io.rest-assured', name: 'json-path-gpath', version: versions.restAssured
     testFunctionalImplementation group: 'org.projectlombok', name: 'lombok', version: versions.lombok
     testFunctionalImplementation group: 'com.fasterxml.jackson.core', name: 'jackson-databind', version: versions.jacksonVersion
     testFunctionalAnnotationProcessor group: 'org.projectlombok', name: 'lombok', version: versions.lombok
