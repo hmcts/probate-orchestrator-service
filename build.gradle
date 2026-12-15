@@ -2,7 +2,7 @@ plugins {
     id 'application'
     id 'java'
     id 'io.spring.dependency-management' version '1.1.7'
-    id 'org.springframework.boot' version '4.1.1'
+    id 'org.springframework.boot' version '4.1.2'
     id 'io.github.ben-manes.versions' version '0.67.0'
     id 'com.gorylenko.gradle-git-properties' version '4.0.2'
     id 'info.solidsoft.pitest' version '1.19.0'
@@ -175,16 +175,15 @@ def versions = [
         mapStruct                       : '1.3.0.Final',
         pact_version                    : '4.1.34',
         piTest                          : '1.30.2',
-        probateCommonsVersion           : '2.5.0',
+        probateCommonsVersion           : '2.5.1-DTSPB-6312-v1',
         restAssured                     : '6.3.0',
         serenity                        : '5.4.2',
         serviceAuthProviderClient       : '6.1.2',
-        springBootVersion               : '4.1.1',
+        springBootVersion               : '4.1.2',
         springCloudWiremock             : '5.0.3',
         springDocOpenUi                 : '3.2.1',
         swaggerAnnotations              : '3.0.0',
-        springSecurityVersion           : '7.2.0',
-        tomcat                          : '11.0.29'
+        springSecurityVersion           : '7.2.0'
 ]
 
 jacocoTestReport {
@@ -245,11 +244,6 @@ dependencies {
     implementation group: 'io.github.openfeign', name: 'feign-jackson', version: versions.feign
     implementation group: 'org.apache.httpcomponents.client5', name: 'httpclient5', version: '5.6.6'
     implementation group: 'com.github.ben-manes.caffeine', name: 'caffeine', version: '3.3.1'
-
-    //Solves CVE-2025-48989
-    implementation group: 'org.apache.tomcat.embed', name: 'tomcat-embed-core', version: versions.tomcat
-    implementation group: 'org.apache.tomcat.embed', name: 'tomcat-embed-el', version: versions.tomcat
-    implementation group: 'org.apache.tomcat.embed', name: 'tomcat-embed-websocket', version: versions.tomcat
 
     implementation group: 'com.github.hmcts.java-logging', name: 'logging', version: versions.hmctsJavaLogging
     implementation group: 'com.github.hmcts', name: 'auth-checker-lib', version: versions.authCheckerLib
