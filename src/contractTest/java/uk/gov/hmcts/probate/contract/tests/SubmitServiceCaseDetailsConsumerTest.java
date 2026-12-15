@@ -142,8 +142,7 @@ public class SubmitServiceCaseDetailsConsumerTest {
                             .numberType("extraCopiesOfGrant", 3)
                             .stringType("uploadDocumentUrl", "http://document-management/document/12345")
                             .stringMatcher("registryLocation",
-                            "Oxford|Manchester|Birmingham|Leeds|Liverpool|Brighton|Cardiff|London|Winchester"
-                            + "|Newcastle|ctsc", "Oxford");
+                            "^(?:Oxford|Leeds|Liverpool|Brighton|Cardiff|Newcastle|Winchester|ctsc)$", "ctsc");
                 if (withExecutors) {
                     cd.minArrayLike("executorsApplying", 0, 2,
                         executorApplying -> executorApplying

@@ -64,8 +64,8 @@ import static java.lang.Boolean.FALSE;
 
 public final class PaSingleExecutorTestDataCreator {
 
-    public static final String REGISTRY_ADDRESS = "old trafford";
-    public static final String REGISTRY_EMAIL_ADDRESS = "manchester@hmcts.com";
+    public static final String REGISTRY_ADDRESS = "ctsc address";
+    public static final String REGISTRY_EMAIL_ADDRESS = "ctsc@email.com";
     public static final long REGISTRY_SEQUENCE_NUMBER = 1L;
     public static final String WELSH = "WELSH";
     public static final String PCQ_ID = "1000";
@@ -111,7 +111,7 @@ public final class PaSingleExecutorTestDataCreator {
     private static final String DECEASED_LAST_NAME = "Stark";
     private static final String DECEASED_FIRST_NAME = "Ned";
     private static final String DECEASED_POSTCODE = "HA6";
-    private static final String MANCHESTER = "Manchester";
+    private static final String CTSC = "ctsc";
     private static final String APPLICANT_ALIAS = "Main Applicant Alias";
     private static final Address APPLICANT_ADDRESS = Address.builder().addressLine1("The Wall")
         .postTown("North Westeros").postCode("GOT567").formattedAddress("The Wall North Westeros GOT567").build();
@@ -333,7 +333,7 @@ public final class PaSingleExecutorTestDataCreator {
                 .postcode(DECEASED_POSTCODE)
                 .build())
             .registry(Registry.builder()
-                .name(MANCHESTER)
+                .name(CTSC)
                 .email(REGISTRY_EMAIL_ADDRESS)
                 .address(REGISTRY_ADDRESS)
                 .sequenceNumber(REGISTRY_SEQUENCE_NUMBER)
@@ -463,7 +463,7 @@ public final class PaSingleExecutorTestDataCreator {
             .primaryApplicantPostCode(APPLICANT_POSTCODE)
             .primaryApplicantIsApplying(true)
             .languagePreferenceWelsh(TRUE)
-            .registryLocation(RegistryLocation.findRegistryLocationByName(MANCHESTER))
+            .registryLocation(RegistryLocation.findRegistryLocationByName(CTSC))
             .registryAddress(REGISTRY_ADDRESS)
             .registryEmailAddress(REGISTRY_EMAIL_ADDRESS)
             .registrySequenceNumber(REGISTRY_SEQUENCE_NUMBER)
