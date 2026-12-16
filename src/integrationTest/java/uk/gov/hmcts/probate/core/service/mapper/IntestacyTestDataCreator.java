@@ -82,7 +82,7 @@ public final class IntestacyTestDataCreator {
     private static final String PAYMENT_TRANSACTION_ID = "paymentTransactionId";
     private static final String REG_ADDRESS = "regAddress";
     private static final String REG_EMAIL = "regEmail";
-    private static final String REGNAME = "Birmingham";
+    private static final String REGNAME = "ctsc";
     private static final long SEQUENCE_NUMBER = 1L;
     private static final String ALIAS_FIRST_NAME = "aliasFirstName";
     private static final String ALIAS_LASTNAME = "aliasLastname";
@@ -231,7 +231,7 @@ public final class IntestacyTestDataCreator {
         grantOfRepresentation.setDeclaration(
             uk.gov.hmcts.reform.probate.model.cases.grantofrepresentation.Declaration.builder().build());
 
-        grantOfRepresentation.setRegistryLocation(RegistryLocation.BIRMINGHAM);
+        grantOfRepresentation.setRegistryLocation(RegistryLocation.CTSC);
 
         grantOfRepresentation.setDeceasedHasAssetsOutsideUK(Boolean.TRUE);
         grantOfRepresentation.setAssetsOutsideNetValue(ASSETS_OVERSEAS_NET_VALUE_LONG);

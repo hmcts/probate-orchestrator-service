@@ -10,13 +10,13 @@ class RegistryLocationMapperTest {
 
     @Test
     void shouldConvertToRegistryLocation() {
-        String result = mapper.fromRegistryLocation(RegistryLocation.BIRMINGHAM);
-        Assertions.assertThat(result).isEqualTo("Birmingham");
+        String result = mapper.fromRegistryLocation(RegistryLocation.CTSC);
+        Assertions.assertThat(result).isEqualTo("ctsc");
     }
 
     @Test
     void shouldConvertFromRegistryLocation() {
-        RegistryLocation result = mapper.toRegistryLocation("Birmingham");
-        Assertions.assertThat(result).isEqualTo(RegistryLocation.BIRMINGHAM);
+        RegistryLocation result = mapper.toRegistryLocation("ctsc");
+        Assertions.assertThat(result).isEqualTo(RegistryLocation.CTSC);
     }
 }

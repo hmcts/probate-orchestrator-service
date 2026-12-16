@@ -37,9 +37,9 @@
     "nameAsOnTheWill": "optionYes"
   },
   "registry": {
-    "name": "Manchester",
-    "email": "manchester@email.com",
-    "address": "Line 1 man\nLine 2 man\nLine 3 man\nPostCode Manchester\n",
+    "name": "ctsc",
+    "email": "ctsc@email.com",
+    "address": "Line 1 Ox\nLine 2 Ox\nLine 3 Ox\nPostCode Ox\n",
     "sequenceNumber": 30000
   },
   "ccdCase": {
