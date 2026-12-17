@@ -58,8 +58,8 @@ services:
     environment:
       - SERVER_PORT=8080
       - JAVA_OPTS=-Xms8m -Xmx256m -Djava.security.egd=file:/dev/./urandom -XX:MaxMetaspaceSize=128m
-      - JWT_KEY=wThK0f0/lh3FlxFcL4xUWDMI5C1J9KyQBgXV4wseh1e5J1uYJIjvTvArHxQDrYoHJ23xFxjHkOnvNbR5dXRoxA==
-      - jwtKey=wThK0f0/lh3FlxFcL4xUWDMI5C1J9KyQBgXV4wseh1e5J1uYJIjvTvArHxQDrYoHJ23xFxjHkOnvNbR5dXRoxA==
+      - JWT_KEY=${JWT_KEY:-dummy-key}
+      - jwtKey=${JWT_KEY:-dummy-key}
       - MICROSERVICEKEYS_EM_GW=AAAAAAAAAAAAAAAA
       - MICROSERVICEKEYS_CCD_DATA=AAAAAAAAAAAAAAAA
       - MICROSERVICEKEYS_CCD_DEFINITION=AAAAAAAAAAAAAAAA
@@ -179,7 +179,7 @@ services:
     - DATA_STORE_DB_USERNAME
     - DATA_STORE_DB_PASSWORD
     - DATA_STORE_IDAM_KEY=AAAAAAAAAAAAAAAA
-    - DATA_STORE_TOKEN_SECRET=iuasbcuasdcbasdgcasdgcuysachjsacyasdgjcgasdj
+    - DATA_STORE_TOKEN_SECRET=${DATA_STORE_TOKEN_SECRET:-}
     - DATA_STORE_S2S_AUTHORISED_SERVICES=ccd_gw,ccd_data,ccd_ps,probate_backend,probate_frontend,bulk_scan_orchestrator
     - DATA_STORE_DB_USE_SSL=false
     - DEFINITION_STORE_HOST=http://ccd-definition-store-api:4451
@@ -270,7 +270,7 @@ services:
       - PBA_CMC_PAYMENTS_EMAIL_FROM=no-reply@reform.hmcts.net
       - CARD_PAYMENTS_REPORT_SCHEDULER_ENABLED=true
       - PBA_DIVORCE_PAYMENTS_EMAIL_SUBJECT=AAT Env - PBA Reconciliation Report for Divorce
-      - GOV_PAY_AUTH_KEY_PROBATE_FRONTEND=238mpukgl3uonfrqpt7ndqvr82ok75i3t8v66156q470k474iai66ukhdf
+      - GOV_PAY_AUTH_KEY_PROBATE_FRONTEND=${GOV_PAY_AUTH_KEY_PROBATE_FRONTEND:-dummy-key}
       - PBA_CMC_PAYMENTS_REPORT_SCHEDULER_ENABLED=true
       - GOV_PAY_OPERATIONAL_SERVICES=ccd_gw
       - CARD_PAYMENTS_EMAIL_TO=Oluwakemi.Benson@hmcts.net,Leonie.Watson@Justice.gov.uk,kevin.harper@hmcts.net,Krishna.Nuthalapati@HMCTS.NET
@@ -282,22 +282,22 @@ services:
       - PBA_DIVORCE_PAYMENTS_EMAIL_FROM=no-reply@reform.hmcts.net
       - PBA_DIVORCE_PAYMENTS_EMAIL_MESSAGE=Hi <br/><br/>Please find attached today''s Payment by Account reconciliation report. <br/><br/>Regards <br/><br/>Payments team<br/><br/>
       - PAYMENT_SERVER_URL=http://localhost:8383
-      - GOV_PAY_AUTH_KEY_REFERENCE=DummyKey
+      - GOV_PAY_AUTH_KEY_REFERENCE=${GOV_PAY_AUTH_KEY_REFERENCE:-dummy-key}
       - PBA_CMC_PAYMENTS_EMAIL_MESSAGE=Hi <br/><br/>Please find attached today''s Payment by Account reconciliation report. <br/><br/>Regards <br/><br/>Payments team<br/><br/>
       - REFORM_SERVICE_NAME=payment-api
       - AUTH_IDAM_CLIENT_BASEURL=http://idam-api:8080
-      - GOV_PAY_AUTH_KEY_CMC=DummyKey
+      - GOV_PAY_AUTH_KEY_CMC=${GOV_PAY_AUTH_KEY_CMC:-dummy-key}
       - PBA_CMC_PAYMENTS_EMAIL_SUBJECT=AAT Env - PBA Reconciliation Report for CMC
       - CARD_PAYMENTS_EMAIL_FROM=no-reply@reform.hmcts.net
       - CARD_PAYMENTS_EMAIL_MESSAGE=Hi <br/><br/>Please find attached today''s reconciliation report. <br/><br/>Regards <br/><br/>Payments team<br/><br/>
-      - GOV_PAY_AUTH_KEY_DIVORCE_FRONTEND=DummyKey
+      - GOV_PAY_AUTH_KEY_DIVORCE_FRONTEND=${GOV_PAY_AUTH_KEY_DIVORCE_FRONTEND:-dummy-key}
       - FEATURE_PAYMENTS_SEARCH=true
       - PBA_DIVORCE_PAYMENTS_REPORT_SCHEDULER_ENABLED=true
       - SPRING_MAIL_PROPERTIES_MAIL_SMTP_SSL_TRUST=*
       - WEBSITE_LOCAL_CACHE_OPTION=Always
       - PBA_DIVORCE_PAYMENTS_EMAIL_TO=Oluwakemi.Benson@hmcts.net,Leonie.Watson@Justice.gov.uk,kevin.harper@hmcts.net,Krishna.Nuthalapati@HMCTS.NET
       - SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE=true
-      - APPINSIGHTS_INSTRUMENTATIONKEY=57b197f7-87bb-4dbf-b812-8572521c620a
+      - APPINSIGHTS_INSTRUMENTATIONKEY=${APPINSIGHTS_INSTRUMENTATIONKEY:-}
       - CARD_PAYMENTS_EMAIL_SUBJECT=AAT Env - Card Payments Reconciliation Report
       - http_proxy
       - https_proxy
@@ -408,7 +408,7 @@ services:
       - IDAM_SUPERUSER_EMAIL
       - IDAM_SECRET_KEY=AAAAAAAAAAAAAAAA
       - GOV_NOTIFY_API_KEY
-      - GOV_PAY_AUTH_KEY_PROBATE_FRONTEND=238mpukgl3uonfrqpt7ndqvr82ok75i3t8v66156q470k474iai66ukhdf
+      - GOV_PAY_AUTH_KEY_PROBATE_FRONTEND=${GOV_PAY_AUTH_KEY_PROBATE_FRONTEND:-dummy-key}
       - SPRING_DATASOURCE_URL=jdbc:postgresql://document-management-store-database:5432/evidence
       - SPRING_DATASOURCE_USERNAME=evidence
       - SPRING_DATASOURCE_PASSWORD=evidence
