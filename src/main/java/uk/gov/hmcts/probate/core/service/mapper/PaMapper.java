@@ -152,7 +152,9 @@ public interface PaMapper extends FormMapper<GrantOfRepresentationData, PaForm> 
     @Mapping(target = "pcqId", source = "equality.pcqId")
     @Mapping(target = "extraCopiesOfGrant", source = "copies.uk")
     @Mapping(target = "outsideUkGrantCopies", expression = "java(OverseasCopiesMapper.mapOverseasCopies(form))")
-    @Mapping(target = "deceasedHasAssetsOutsideUK", source = "assets.assetsoverseas")
+    @Mapping(target = "deceasedHasAssetsOutsideUK", expression = "java(form.getAssets() != null "
+        + "&& form.getAssets().getAssetsoverseas() != null ? form.getAssets().getAssetsoverseas() : "
+        + "form.getIht() != null ? form.getIht().getAssetsOutside() : null)")
     @Mapping(target = "legalDeclarationJson", source = "legalDeclaration", qualifiedBy = {FromMap.class})
     @Mapping(target = "checkAnswersSummaryJson", source = "checkAnswersSummary", qualifiedBy = {FromMap.class})
     @Mapping(target = "payments", source = "payment")
@@ -260,6 +262,7 @@ public interface PaMapper extends FormMapper<GrantOfRepresentationData, PaForm> 
             + "grantOfRepresentationData.getDeceasedHasAssetsOutsideUK() : "
             + "(grantOfRepresentationData.getOutsideUkGrantCopies() == null ? null : "
             + "grantOfRepresentationData.getOutsideUkGrantCopies() > 0L))")
+    @Mapping(target = "iht.assetsOutside", source = "deceasedHasAssetsOutsideUK")
     @Mapping(target = "applicant.aliasReason",
         expression = "java(grantOfRepresentationData.getPrimaryApplicantAliasReason()!=null ? "
             + "grantOfRepresentationData.getPrimaryApplicantAliasReason().getDescription() : null)")

@@ -228,6 +228,7 @@ public final class PaMultipleExecutorTestDataCreator {
                 .method(IHT_METHOD)
                 .netValue(NET_VALUE)
                 .grossValue(GROSS_VALUE)
+                .assetsOutside(ASSETSOVERSEAS)
                 .identifier(IDENTIFIER)
                 .build())
             .will(Will.builder()

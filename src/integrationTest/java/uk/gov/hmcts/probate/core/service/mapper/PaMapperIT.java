@@ -157,6 +157,18 @@ public class PaMapperIT {
     }
 
     @Test
+    public void shouldMapAssetsOutsideToCaseDataFromIhtSectionWhenAssetsSectionMissing() {
+        PaForm paForm = new PaForm();
+        InheritanceTax iht = new InheritanceTax();
+        iht.setAssetsOutside(Boolean.TRUE);
+        paForm.setIht(iht);
+
+        GrantOfRepresentationData actualGrantOfRepresentation = mapper.toCaseData(paForm);
+
+        assertThat(actualGrantOfRepresentation.getDeceasedHasAssetsOutsideUK()).isTrue();
+    }
+
+    @Test
     public void shouldMapAssetsOutsideFromCaseDataWhenOutsideUkGrantCopiesIsNull() {
         GrantOfRepresentationData caseData = new GrantOfRepresentationData();
         caseData.setDeceasedHasAssetsOutsideUK(Boolean.FALSE);
@@ -164,6 +176,16 @@ public class PaMapperIT {
         PaForm actualPaForm = mapper.fromCaseData(caseData);
 
         assertThat(actualPaForm.getAssets().getAssetsoverseas()).isFalse();
+    }
+
+    @Test
+    public void shouldMapAssetsOutsideFromCaseDataToIhtSection() {
+        GrantOfRepresentationData caseData = new GrantOfRepresentationData();
+        caseData.setDeceasedHasAssetsOutsideUK(Boolean.TRUE);
+
+        PaForm actualPaForm = mapper.fromCaseData(caseData);
+
+        assertThat(actualPaForm.getIht().getAssetsOutside()).isTrue();
     }
 
     @Test
