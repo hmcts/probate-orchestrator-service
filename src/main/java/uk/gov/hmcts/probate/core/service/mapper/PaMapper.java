@@ -257,11 +257,7 @@ public interface PaMapper extends FormMapper<GrantOfRepresentationData, PaForm> 
     @Mapping(target = "iht.ihtFormId", source = "ihtFormId")
     @Mapping(target = "copies.overseas", source = "outsideUkGrantCopies")
     @Mapping(target = "copies.uk", source = "extraCopiesOfGrant")
-    @Mapping(target = "assets.assetsoverseas",
-            expression = "java(grantOfRepresentationData.getDeceasedHasAssetsOutsideUK() != null ? "
-            + "grantOfRepresentationData.getDeceasedHasAssetsOutsideUK() : "
-            + "(grantOfRepresentationData.getOutsideUkGrantCopies() == null ? null : "
-            + "grantOfRepresentationData.getOutsideUkGrantCopies() > 0L))")
+    @Mapping(target = "assets.assetsoverseas", source = "deceasedHasAssetsOutsideUK")
     @Mapping(target = "iht.assetsOutside", source = "deceasedHasAssetsOutsideUK")
     @Mapping(target = "applicant.aliasReason",
         expression = "java(grantOfRepresentationData.getPrimaryApplicantAliasReason()!=null ? "

@@ -199,17 +199,6 @@ public class PaMapperIT {
     }
 
     @Test
-    public void shouldFallBackToOutsideUkGrantCopiesWhenAssetsOutsideIsNull() {
-        GrantOfRepresentationData caseData = new GrantOfRepresentationData();
-        caseData.setDeceasedHasAssetsOutsideUK(null);
-        caseData.setOutsideUkGrantCopies(1L);
-
-        PaForm actualPaForm = mapper.fromCaseData(caseData);
-
-        assertThat(actualPaForm.getAssets().getAssetsoverseas()).isTrue();
-    }
-
-    @Test
     public void shouldPreferAssetsOutsideOverOutsideUkGrantCopies() {
         GrantOfRepresentationData caseData = new GrantOfRepresentationData();
         caseData.setDeceasedHasAssetsOutsideUK(Boolean.FALSE);
