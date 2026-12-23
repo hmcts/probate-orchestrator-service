@@ -254,6 +254,7 @@ public final class PaSingleExecutorTestDataCreator {
                 .estateNetQualifyingValueField(ESTATE_NET_QUALIFYING_VALUE_FIELD)
                 .deceasedHadLateSpouseOrCivilPartner(TRUE)
                 .unusedAllowanceClaimed(TRUE)
+                .assetsOutside(ASSETSOVERSEAS)
                 .identifier(IDENTIFIER)
                 .build())
             .will(Will.builder()
@@ -571,6 +572,7 @@ public final class PaSingleExecutorTestDataCreator {
                 .build())
             .extraCopiesOfGrant(UK)
             .outsideUkGrantCopies(OVERSEAS)
+            .deceasedHasAssetsOutsideUK(ASSETSOVERSEAS)
             .executorsApplying(Lists.newArrayList(
             ))
             .executorsNotApplying(Lists.newArrayList(
